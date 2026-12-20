@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Abraham Lingan — Video Editor and Digital Marketing Fresher based in Chennai." />
+  <title>Abraham Lingan | Video Editor Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #141923;
+      --panel2: #1a2130;
+      --text: #f4f6fb;
+      --muted: #aab3c3;
+      --accent: #a78bfa;
+      --accent2: #67e8f9;
+      --line: rgba(255,255,255,.11);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 80% 0%, #252044 0, transparent 28rem), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,13,18,.82); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.5px; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: white; }
+    .hero { padding: 92px 0 76px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 50px; align-items: center; }
+    .eyebrow { color: var(--accent2); font-size: .78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -3px; margin: 16px 0; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 999px; font-weight: 750; border: 1px solid var(--line); }
+    .btn.primary { background: var(--accent); color: #171322; border-color: transparent; }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(167,139,250,.2), rgba(103,232,249,.07)), var(--panel);
+      border: 1px solid var(--line); border-radius: 28px; padding: 28px; min-height: 310px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .playmark { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: rgba(167,139,250,.2); color: var(--accent2); font-size: 2rem; }
+    .hero-card strong { font-size: 1.35rem; display: block; }
+    .hero-card small { color: var(--muted); }
+    section { padding: 62px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 5px 0; letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .card p { color: var(--muted); margin-bottom: 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 9px 14px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: #e6e9f1; font-size: .92rem; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .work-card { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+    .work-thumb {
+      aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center;
+      padding: 18px; background: linear-gradient(135deg, #30264f, #172b3b);
+      color: #fff; font-weight: 800; font-size: 1.08rem;
+    }
+    .work-thumb span { display: block; font-size: 2rem; margin-bottom: 8px; }
+    .work-body { padding: 18px; }
+    .work-body h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .work-body p { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
+    .work-link { color: var(--accent2); font-size: .9rem; font-weight: 750; }
+    .note { border-left: 3px solid var(--accent); padding: 12px 16px; color: var(--muted); background: rgba(167,139,250,.07); border-radius: 0 12px 12px 0; }
+    .contact-item { margin: 10px 0; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-item strong { color: var(--text); display: inline-block; min-width: 82px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 28px; }
+      .hero-card { min-height: 230px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .navlinks { gap: 11px; font-size: .82rem; }
+    }
+    @media (max-width: 480px) {
+      .navlinks { display: none; }
+      .work-grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">ABRAHAM<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">My Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">Video Editor · Digital Marketing Fresher</div>
+        <h1>Hi, I'm<br /><span>Abraham Lingan.</span></h1>
+        <p class="lead">I create engaging short-form videos and social media designs. I enjoy turning raw footage into clear, attractive content using CapCut and Canva.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">View My Work</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="playmark">▶</div>
+        <div>
+          <strong>Creative Editing & Social Content</strong>
+          <small>Based in Chennai, Tamil Nadu · Open to fresher opportunities</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">A little about me</div>
+          <h2>About Me</h2>
+          <p>My background, interests and career goal.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>Profile</h3>
+            <p>I am a BCA graduate from Sri Kaliswari College and currently pursuing Digital Marketing training at FITA Academy, Chennai. I have basic knowledge of CapCut video editing and Canva designs, along with experience creating cake-box packaging concepts using Adobe Illustrator. I am looking for an entry-level opportunity where I can learn, contribute and grow as a video editor.</p>
+          </div>
+          <div class="card">
+            <h3>Education & Experience</h3>
+            <p><strong>BCA</strong> — Sri Kaliswari College (Autonomous), 2025 · GPA 7.42</p>
+            <p><strong>Digital Marketing</strong> — FITA Academy, Anna Nagar, Chennai · Currently pursuing</p>
+            <p><strong>Cake Box Designer</strong> — NANA PIXEL Private Limited, Sivakasi · 2024–Present</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What I use</div>
+          <h2>Skills & Tools</h2>
+          <p>Tools and topics listed in my resume.</p>
+        </div>
+        <div class="card">
+          <div class="skills">
+            <span class="chip">CapCut — Basic Video Editing</span>
+            <span class="chip">Canva</span>
+            <span class="chip">Adobe Illustrator</span>
+            <span class="chip">Basic Photoshop</span>
+            <span class="chip">Video Trimming</span>
+            <span class="chip">Text & Music Addition</span>
+            <span class="chip">Basic Transitions</span>
+            <span class="chip">Instagram Reels</span>
+            <span class="chip">YouTube Content</span>
+            <span class="chip">SEO Basics</span>
+            <span class="chip">Social Media Marketing</span>
+            <span class="chip">Google Analytics Basics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Selected projects</div>
+          <h2>My Work</h2>
+          <p>Replace each sample link below with Abraham's actual video or design link.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-thumb"><div><span>▶</span>Instagram Reel</div></div>
+            <div class="work-body">
+              <h3>Short-form Video Edit</h3>
+              <p>Reel editing with cuts, text, music and transitions.</p>
+              <a class="work-link" href="PASTE_REEL_LINK_HERE" target="_blank" rel="noopener">Add / View Reel ↗</a>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb"><div><span>▶</span>YouTube Video</div></div>
+            <div class="work-body">
+              <h3>YouTube Content Edit</h3>
+              <p>Video trimming, captions and supporting visuals.</p>
+              <a class="work-link" href="PASTE_YOUTUBE_LINK_HERE" target="_blank" rel="noopener">Add / View Video ↗</a>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb"><div><span>✦</span>Product Promotion</div></div>
+            <div class="work-body">
+              <h3>Advertisement Video</h3>
+              <p>Short promotional edit for a product or service.</p>
+              <a class="work-link" href="PASTE_AD_LINK_HERE" target="_blank" rel="noopener">Add / View Ad ↗</a>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb"><div><span>▧</span>Canva Design</div></div>
+            <div class="work-body">
+              <h3>Social Media Creative</h3>
+              <p>Sample poster or social media design.</p>
+              <a class="work-link" href="PASTE_CANVA_LINK_HERE" target="_blank" rel="noopener">Add / View Design ↗</a>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb"><div><span>✧</span>Packaging Design</div></div>
+            <div class="work-body">
+              <h3>Cake Box Design</h3>
+              <p>Packaging concepts created using Adobe Illustrator.</p>
+              <a class="work-link" href="PASTE_DESIGN_LINK_HERE" target="_blank" rel="noopener">Add / View Design ↗</a>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb"><div><span>＋</span>More Work</div></div>
+            <div class="work-body">
+              <h3>More Editing Samples</h3>
+              <p>Add another strong video that shows editing ability.</p>
+              <a class="work-link" href="PASTE_MORE_WORK_LINK_HERE" target="_blank" rel="noopener">Add / View Work ↗</a>
+            </div>
+          </article>
+        </div>
+        <p class="note" style="margin-top:20px">Portfolio note: Only add work Abraham actually created. If a project is a practice/sample project, label it as a sample project. Do not present practice work as paid client work.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Let's connect</div>
+          <h2>Contact Me</h2>
+          <p>Available for entry-level video editing and digital marketing opportunities in Chennai.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Get in touch</h3>
+            <div class="contact-item"><strong>Phone</strong> <a href="tel:+917092803931">+91 70928 03931</a></div>
+            <div class="contact-item"><strong>Email</strong> <a href="mailto:linganabraham33@gmail.com">linganabraham33@gmail.com</a></div>
+            <div class="contact-item"><strong>Location</strong> Chennai, Tamil Nadu</div>
+            <div class="contact-item"><strong>Languages</strong> Tamil, English</div>
+          </div>
+          <div class="card">
+            <h3>Career Objective</h3>
+            <p>I am seeking an opportunity as a Video Editor Trainee or Fresher, where I can apply my current editing skills, learn professional workflows and contribute creative content to the team.</p>
+            <div class="actions">
+              <a class="btn primary" href="mailto:linganabraham33@gmail.com">Email Me</a>
+              <a class="btn" href="tel:+917092803931">Call Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Abraham Lingan · Video Editor Portfolio</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
